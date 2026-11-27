@@ -5,6 +5,8 @@ import ServiceRoadmap from "@/components/ServiceRoadmap";
 import Link from "next/link";
 import WaterButton from "@/components/WaterButton";
 import { services, pricingPlans } from "@/data/services";
+import { servicePages } from "@/data/servicePages";
+import ServiceIcon from "@/components/services/ServiceIcon";
 import {
   Palette,
   Laptop,
@@ -181,6 +183,40 @@ export default function ServicesClient() {
             We don&apos;t sell commodity hours. We deliver end-to-end creative and technical transformations designed to make brands unforgettable and scale enterprise valuation.
           </p>
         </div>
+
+        {/* Dedicated service pages */}
+        <section aria-labelledby="specialist-services" className="mb-24">
+          <h2 id="specialist-services" className="text-2xl sm:text-3xl font-black font-heading mb-6">
+            Specialist Services
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {servicePages.map((s) => (
+              <Link
+                key={s.slug}
+                href={`/services/${s.slug}`}
+                onClick={() => playPop()}
+                data-reveal
+                className="group p-6 rounded-3xl bg-white border border-[#181329]/10 hover:border-[#754BFF]/40 shadow-sm hover:shadow-xl transition-all flex flex-col"
+              >
+                <span
+                  className="w-11 h-11 rounded-xl flex items-center justify-center mb-4"
+                  style={{ backgroundColor: `${s.color}20`, color: s.color, border: `1px solid ${s.color}40` }}
+                >
+                  <ServiceIcon name={s.iconName} />
+                </span>
+                <span className="text-xl font-black font-heading text-[#181329] group-hover:text-[#754BFF] transition-colors">
+                  {s.title}
+                </span>
+                <span className="text-sm text-[#5A4E6B] leading-relaxed mt-2 flex-1">
+                  {s.tagline}
+                </span>
+                <span className="text-xs font-bold text-[#754BFF] mt-4 inline-flex items-center gap-1">
+                  Learn more <ArrowUpRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
 
         {/* Detailed Service Cards (Light Theme) */}
         <ServiceRoadmap>

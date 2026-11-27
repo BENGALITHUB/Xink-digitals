@@ -1,3 +1,5 @@
+import { servicePages } from "@/data/servicePages";
+
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
@@ -13,6 +15,11 @@ export async function GET(request: Request) {
   const routes = [
     { path: "", priority: "1.0", freq: "weekly" },
     { path: "/services", priority: "0.95", freq: "weekly" },
+    ...servicePages.map((s) => ({
+      path: `/services/${s.slug}`,
+      priority: "0.9",
+      freq: "monthly",
+    })),
     { path: "/work", priority: "0.9", freq: "weekly" },
     { path: "/about", priority: "0.8", freq: "monthly" },
     { path: "/faq", priority: "0.85", freq: "weekly" },

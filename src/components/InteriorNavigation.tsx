@@ -26,19 +26,22 @@ export default function InteriorNavigation() {
             ["About", "/about"],
             ["FAQs", "/faq"],
             ["Contact", "/contact"],
-          ].map(([name, href]) => (
+          ].map(([name, href]) => {
+            const active = path === href || path.startsWith(`${href}/`);
+            return (
             <Link
               key={href}
               href={href}
               prefetch={true}
               aria-current={path === href ? "page" : undefined}
               className={`nav-hover-link rounded-full px-[clamp(6px,2vw,12px)] sm:px-3 py-2 ${
-                path === href ? "text-[#6A38EB] font-bold" : ""
+                active ? "text-[#6A38EB] font-bold" : ""
               }`}
             >
               {name}
             </Link>
-          ))}
+            );
+          })}
         </div>
       </nav>
     </header>
