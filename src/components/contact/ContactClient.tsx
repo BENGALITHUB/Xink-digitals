@@ -305,7 +305,10 @@ export default function ContactClient() {
           {/* Content Grid */}
           <div className="grid lg:grid-cols-[2fr_1fr] gap-8 items-start">
             {/* Main Contact Form or Success Card */}
-            <div className="rounded-[2.2rem] bg-white border border-[#EDEDF5] p-6 sm:p-10 shadow-sm relative overflow-hidden">
+            <div
+              id="message"
+              className="scroll-mt-28 rounded-[2.2rem] bg-white border border-[#EDEDF5] p-6 sm:p-10 shadow-sm relative overflow-hidden"
+            >
               {isSubmitted ? (
                 /* Success Confirmation Card */
                 <div className="py-8 text-center animate-fade-in flex flex-col items-center">

@@ -3,6 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Lets a production build live beside the dev server's .next folder (NEXT_DIST_DIR=.next-prod).
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  async redirects() {
+    return [
+      // Old WordPress-style URL; the browser keeps any #fragment (e.g. #message) across the redirect.
+      { source: "/contact-us", destination: "/contact", permanent: true },
+    ];
+  },
   async rewrites() {
     return [
       {
