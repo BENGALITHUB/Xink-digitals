@@ -52,11 +52,17 @@
     --spark-yellow: #FFB800;
   }
 
+  /* No horizontal scrolling on any page or screen size: the viewport never scrolls sideways,
+     and `clip` on body (unlike `hidden`) doesn't turn body into a scroll container, so sticky elements keep working. */
+  html {
+    overflow-x: hidden;
+  }
+
   body {
     background-color: #FFFFFF;
     color: #15103A;
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 

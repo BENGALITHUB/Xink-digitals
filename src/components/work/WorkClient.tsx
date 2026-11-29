@@ -210,7 +210,7 @@ export default function WorkClient() {
   };
 
   return (
-    <div className="pt-32 pb-24 min-h-screen bg-[#FFF9F1] text-[#181329]">
+    <div className="pt-32 pb-24 min-h-screen bg-[#FFF9F1] text-[#181329] overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="work-hero page-intro mb-14">
