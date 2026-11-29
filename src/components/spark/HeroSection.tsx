@@ -63,7 +63,7 @@ function CtaButtons() {
 
 export default function HeroSection() {
   return (
-    <section className="relative w-full sm:h-svh bg-[#FBFBFE] overflow-hidden flex flex-col items-center justify-center">
+    <section className="relative w-full bg-[#FBFBFE] overflow-hidden flex flex-col items-center justify-center">
       {/* Mobile header: real-size, readable */}
       <header className="sm:hidden relative z-30 w-full px-4 pt-4 flex flex-col gap-3">
         <div className="flex items-center justify-between">
@@ -148,8 +148,12 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Hand + phone: phone body centred at 56% of the card, top just under the headline */}
-      <div className="absolute z-20 pointer-events-none left-[41.6%] top-[35.8%]" style={{ width: "27cqw" }}>
+      {/* Hand + phone: phone body centred at 56% of the card, top just under the headline.
+          Clipped at the card's bottom edge so the next section starts exactly where the hand is cut, on every screen size. */}
+      <div
+        className="absolute z-20 pointer-events-none left-[41.6%] top-[35.8%] bottom-0"
+        style={{ width: "27cqw", clipPath: "inset(-100vmax -100vmax 0 -100vmax)" }}
+      >
         <div className="drop-shadow-[0_20px_40px_rgba(21,16,58,0.2)]">
           <Image
             src="/spark/user_hand_marketing_v5.png"
