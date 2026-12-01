@@ -28,10 +28,7 @@ function getSmtpCredentials() {
     // fallback to process.env.SMTP_PASS
   }
 
-  // Fallback to configured webmail credentials if not provided in environment or if stripped by dotenv expansion:
-  if (!pass || pass === "***REMOVED***") {
-    pass = "***REMOVED***";
-  }
+  // The SMTP password must come from the environment (SMTP_PASS); it is never hardcoded here.
 
   // mail.xinkdigitals.com is proxied by Cloudflare which drops port 465 SMTP.
   if (host === "mail.xinkdigitals.com") {

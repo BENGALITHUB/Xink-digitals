@@ -26,10 +26,7 @@ function getSmtpCredentials() {
     // fallback
   }
 
-  // Fallback to configured webmail credentials if not provided in environment or if stripped by dotenv expansion:
-  if (!pass || pass === "***REMOVED***") {
-    pass = "***REMOVED***";
-  }
+  // The SMTP password must come from the environment (SMTP_PASS); it is never hardcoded here.
 
   if (host === "mail.xinkdigitals.com") {
     host = "119.18.54.191";

@@ -26,9 +26,7 @@ function getSmtpCredentials() {
     // fallback
   }
 
-  if (!pass || pass === "***REMOVED***") {
-    pass = "***REMOVED***";
-  }
+  // The SMTP password must come from the environment (SMTP_PASS); it is never hardcoded here.
 
   if (host === "mail.xinkdigitals.com") {
     host = "119.18.54.191";
